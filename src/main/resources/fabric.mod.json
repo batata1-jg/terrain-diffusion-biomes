@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "terrain-diffusion-biomes",
+  "version": "${version}",
+  "name": "terrain-diffusion-biomes",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/terrain-diffusion-biomes/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-datagen": [
+      "me.batata_1.terrainDiffusionBiomes.client.TerrainDiffusionBiomesDataGenerator"
+    ],
+    "main": [
+      "me.batata_1.terrainDiffusionBiomes.TerrainDiffusionBiomes"
+    ]
+  },
+  "mixins": [
+    "terrain-diffusion-biomes.mixins.json",
+    {
+      "config": "terrain-diffusion-biomes.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
