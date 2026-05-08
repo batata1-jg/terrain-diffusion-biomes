@@ -19,6 +19,7 @@ loom {
             sourceSet sourceSets.client
         }
     }
+
 }
 
 fabricApi {
@@ -39,13 +40,13 @@ repositories {
 dependencies {
     // To change the versions see the gradle.properties file
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation files("libs/terrain-diffusion-mc-2.1.0-windows+1.21.11")
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-
+//    modImplementation files("libs/terrain-diffusion-mc-2.1.0-windows+1.21.11.jar")
+//    modImplementation name: "terrain-diffusion-mc-2.1.0-windows+1.21.11"
+  //  compileOnly name: "terrain-diffusion-mc-2.1.0-windows+1.21.11"
 }
 
 processResources {
@@ -61,7 +62,7 @@ processResources {
     }
 }
 
-def targetJavaVersion = 25
+def targetJavaVersion = 21
 tasks.withType(JavaCompile).configureEach {
     // ensure that the encoding is set to UTF-8, no matter what the system default is
     // this fixes some edge cases with special characters not displaying correctly
